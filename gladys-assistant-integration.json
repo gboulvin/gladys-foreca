@@ -3,42 +3,71 @@
   "type": "device",
   "name": "Foreca",
   "description": {
-    "en": "Prévisions Foreca",
-    "fr": "Intégration Foreca pour Gladys Assistant.",
-    "de": "Foreca-Integration für Gladys Assistant.",
-    "es": "Integración de Foreca para Gladys Assistant."
+    "en": "Foreca weather: current conditions and forecast for your location",
+    "fr": "Météo Foreca : conditions actuelles et prévisions pour votre lieu",
+    "de": "Foreca-Wetter: aktuelle Lage und Vorhersage für Ihren Ort",
+    "es": "Tiempo Foreca: condiciones actuales y previsión de su ubicación"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-foreca:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-foreca/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a free Foreca developer account, copy the key of the My API page, then enter it and your coordinates. The free plan is for non-commercial use.",
+        "fr": "Créez un compte développeur Foreca gratuit, copiez la clé de la page My API, puis saisissez-la avec vos coordonnées. L'offre gratuite est non commerciale.",
+        "de": "Erstellen Sie ein kostenloses Foreca-Entwicklerkonto, kopieren Sie den Schlüssel der Seite My API und geben Sie ihn mit Ihren Koordinaten ein. Der kostenlose Tarif ist nicht kommerziell.",
+        "es": "Cree una cuenta de desarrollador de Foreca gratuita, copie la clave de la página My API e introdúzcala con sus coordenadas. El plan gratuito es no comercial."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://developer.foreca.com/",
+          "label": {
+            "en": "Foreca developer portal",
+            "fr": "Portail développeur Foreca",
+            "de": "Foreca-Entwicklerportal",
+            "es": "Portal de desarrolladores de Foreca"
+          }
         }
       ]
     },
     {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "required": true
+    },
+    {
       "key": "latitude",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Latitude",
+        "fr": "Latitude",
+        "de": "Breitengrad",
+        "es": "Latitud"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "placeholder": {
+        "en": "e.g. 48.8566",
+        "fr": "ex. 48.8566",
+        "de": "z. B. 48.8566",
+        "es": "p. ej. 48.8566"
+      },
       "required": true,
       "default": 48.8566,
       "min": -90,
@@ -47,12 +76,18 @@
     {
       "key": "longitude",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Longitude",
+        "fr": "Longitude",
+        "de": "Längengrad",
+        "es": "Longitud"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "placeholder": {
+        "en": "e.g. 2.3522",
+        "fr": "ex. 2.3522",
+        "de": "z. B. 2.3522",
+        "es": "p. ej. 2.3522"
+      },
       "required": true,
       "default": 2.3522,
       "min": -180,
@@ -61,119 +96,247 @@
     {
       "key": "unit",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Temperature unit",
+        "fr": "Unité de température",
+        "de": "Temperatureinheit",
+        "es": "Unidad de temperatura"
+      },
       "required": false,
       "default": "celsius",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "celsius",
+          "label": {
+            "en": "Celsius",
+            "fr": "Celsius",
+            "de": "Celsius",
+            "es": "Celsius"
+          }
+        },
+        {
+          "value": "fahrenheit",
+          "label": {
+            "en": "Fahrenheit",
+            "fr": "Fahrenheit",
+            "de": "Fahrenheit",
+            "es": "Fahrenheit"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Seconds between two reads (15 minutes minimum). Each read costs 2 requests of your daily quota.",
+        "fr": "Secondes entre deux lectures (15 minutes minimum). Chaque lecture coûte 2 requêtes de votre quota quotidien.",
+        "de": "Sekunden zwischen zwei Abfragen (mindestens 15 Minuten). Jede Abfrage kostet 2 Anfragen Ihres Tageskontingents.",
+        "es": "Segundos entre dos lecturas (mínimo 15 minutos). Cada lectura consume 2 solicitudes de su cuota diaria."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 1800,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_api",
+      "label": {
+        "en": "Test the API key",
+        "fr": "Tester la clé d'API",
+        "de": "API-Schlüssel testen",
+        "es": "Probar la clave de API"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "rain_started",
+      "label": {
+        "en": "Rain starts",
+        "fr": "La pluie commence",
+        "de": "Regen beginnt",
+        "es": "Empieza a llover"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The precipitation rate goes from zero to a positive value.",
+        "fr": "Le taux de précipitations passe de zéro à une valeur positive.",
+        "de": "Die Niederschlagsrate steigt von null auf einen positiven Wert.",
+        "es": "La tasa de precipitación pasa de cero a un valor positivo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "rate",
+          "type": "number",
+          "label": {
+            "en": "Rate (mm/h)",
+            "fr": "Intensité (mm/h)",
+            "de": "Rate (mm/h)",
+            "es": "Intensidad (mm/h)"
+          }
+        },
+        {
+          "key": "probability",
+          "type": "number",
+          "label": {
+            "en": "Rain probability (%)",
+            "fr": "Probabilité de pluie (%)",
+            "de": "Regenwahrscheinlichkeit (%)",
+            "es": "Probabilidad de lluvia (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "condition_changed",
+      "label": {
+        "en": "Sky condition changes",
+        "fr": "Le temps change",
+        "de": "Wetterlage ändert sich",
+        "es": "Cambia el estado del cielo"
+      },
+      "description": {
+        "en": "Foreca reports a different condition (sunny, cloudy, snow...).",
+        "fr": "Foreca signale une autre condition (soleil, nuages, neige...).",
+        "de": "Foreca meldet eine andere Wetterlage (sonnig, bewölkt, Schnee ...).",
+        "es": "Foreca indica otro estado (sol, nubes, nieve...)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Location",
+            "fr": "Lieu",
+            "de": "Ort",
+            "es": "Lugar"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "condition",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New condition",
+            "fr": "Nouvelle condition",
+            "de": "Neue Wetterlage",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_condition",
+          "type": "string",
+          "label": {
+            "en": "Previous condition",
+            "fr": "Condition précédente",
+            "de": "Vorherige Wetterlage",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_forecast",
+      "label": {
+        "en": "Refresh the forecast",
+        "fr": "Rafraîchir les prévisions",
+        "de": "Vorhersage aktualisieren",
+        "es": "Actualizar la previsión"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Foreca now and return the current values.",
+        "fr": "Lit Foreca maintenant et renvoie les valeurs actuelles.",
+        "de": "Liest Foreca jetzt und liefert die aktuellen Werte.",
+        "es": "Lee Foreca ahora y devuelve los valores actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
+        },
+        {
+          "key": "condition",
+          "type": "string",
+          "label": {
+            "en": "Condition",
+            "fr": "Condition",
+            "de": "Wetterlage",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "rain_probability",
+          "type": "number",
+          "label": {
+            "en": "Rain probability (%)",
+            "fr": "Probabilité de pluie (%)",
+            "de": "Regenwahrscheinlichkeit (%)",
+            "es": "Probabilidad de lluvia (%)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "forecast",
+      "label": {
+        "en": "Foreca forecast",
+        "fr": "Prévisions Foreca",
+        "de": "Foreca-Vorhersage",
+        "es": "Previsión Foreca"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature, humidity, condition, today's range and rain chance.",
+        "fr": "Température, humidité, condition, min/max du jour et risque de pluie.",
+        "de": "Temperatur, Feuchte, Wetterlage, Tagesspanne und Regenrisiko.",
+        "es": "Temperatura, humedad, estado, rango de hoy y prob. de lluvia."
+      },
+      "icon": "cloud",
+      "action_timeout_seconds": 30
     }
   ]
 }

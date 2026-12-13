@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3d91"/>
+      <stop offset="1" stop-color="#2f80ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <circle cx="560" cy="170" r="78" fill="#ffc933"/>
+  <g stroke="#ffc933" stroke-width="12" stroke-linecap="round">
+    <path d="M560 52v28M560 260v28M442 170h28M650 170h28M477 87l20 20M623 233l20 20M643 87l-20 20M497 233l-20 20"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="470" cy="250" r="58"/>
+    <circle cx="545" cy="228" r="74"/>
+    <circle cx="625" cy="256" r="52"/>
+    <rect x="412" y="250" width="265" height="58" rx="29"/>
+  </g>
+  <g stroke="#9fd0ff" stroke-width="8" stroke-linecap="round">
+    <path d="M470 335l-14 30M530 335l-14 30M590 335l-14 30M650 335l-14 30"/>
+  </g>
+  <text x="60" y="330" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="700" fill="#ffffff">Foreca</text>
+  <text x="64" y="388" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#d6e8ff">Weather forecasts for Gladys</text>
+</svg>
