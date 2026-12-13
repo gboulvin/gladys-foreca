@@ -8,8 +8,8 @@
     "de": "Foreca-Wetter: aktuelle Lage und Vorhersage für Ihren Ort",
     "es": "Tiempo Foreca: condiciones actuales y previsión de su ubicación"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-foreca:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-foreca:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-foreca/main/cover.png",
   "categories": ["environment"],

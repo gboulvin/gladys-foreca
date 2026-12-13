@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the Foreca integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (plug, light, switch, camera, motion sensor, Open-Meteo weather station) with their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-foreca/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-foreca/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-foreca/releases/tag/v1.1.0
