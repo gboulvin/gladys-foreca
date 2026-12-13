@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Foreca integration, created from the Gladys JavaScript template.
+- Foreca cloud client (API key, location, temperature unit, refresh interval) and a forecast device per location: temperature, feels-like, humidity, pressure, wind, precipitation rate, UV index and condition.
+- Scene triggers `rain_started` and `condition_changed`, scene action `refresh_forecast`, dashboard widget `forecast`.
+- Cloud-only transport, descriptions and texts in English, French, German and Spanish, documentation in the four languages, new cover image.
+
+### Changed
+
+- The SDK was already at its latest version (0.16.1): no upgrade needed.
+
+### Removed
+
+- The template demo devices (plug, light, switch, camera, motion sensor, Open-Meteo weather station) with their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-foreca/commits/main

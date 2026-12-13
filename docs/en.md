@@ -1,20 +1,29 @@
 # Foreca
 
-Prévisions Foreca
+Foreca weather forecasts in Gladys: current conditions and today's forecast for your location, read from the Foreca cloud.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Foreca** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **Foreca** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+1. Create a free account on [developer.foreca.com](https://developer.foreca.com/) and copy the key of the **My API** page (the free plan is for non-commercial use).
+2. In the **Configuration** tab, enter the **API key**, the **latitude** and **longitude** of your home, and the temperature unit.
+3. Click **Test the API key**, then save.
+
+The data is refreshed every 30 minutes by default (15 minutes minimum). Each refresh costs 2 requests; the free plan allows 2000 requests per day.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The integration creates one device per location with temperature, feels-like temperature, humidity, pressure, wind speed and direction, precipitation rate, UV index and the weather condition. Add them to your dashboards. If you change the coordinates, a new device is created.
+
+## Scenes and dashboards
+
+- **Trigger "Rain starts"**: fired when the precipitation rate goes from zero to positive (variables: rate, probability).
+- **Trigger "Sky condition changes"**: fired when Foreca reports another condition (variables: condition, previous condition, temperature).
+- **Action "Refresh the forecast"**: reads Foreca now and returns temperature, condition and rain probability.
+- **Widget "Foreca forecast"**: live temperature and humidity, condition, today's min/max, rain chance and a refresh button.
 
 ## Help
 
